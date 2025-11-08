@@ -1,4 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EscrowSwap - Secure Crypto Escrow Platform
+
+A Next.js application for secure cryptocurrency escrow transactions with multi-chain support (Ethereum, BSC, Arbitrum, and Solana).
+
+## Features
+
+### 🏠 Home Page
+
+- Multi-chain wallet connection (EVM and Solana)
+- Token balance display
+- Wallet import functionality
+- Modern, responsive UI
+
+### 🔒 Escrow Management (`/escrow`)
+
+- **Create Escrow Form:**
+
+  - Token selection with search functionality
+  - Amount input
+  - Counterparty wallet address
+  - Timeout/expiration period
+  - Create Escrow button
+
+- **Escrow List/Table:**
+  - Escrow ID, Status, Token, Amount, Counterparty, Created At columns
+  - Action buttons per escrow:
+    - **Fund Escrow** (if not yet funded)
+    - **Release Funds** (when funded)
+    - **Refund** (if timeout passed)
+    - **Open Dispute** (for dispute resolution)
+
+### 🔗 Supported Chains
+
+- Ethereum (ETH, USDT)
+- BNB Smart Chain (BNB, USDT)
+- Arbitrum (USDT)
+- Solana (SOL, USDT)
 
 ## Getting Started
 
@@ -16,9 +52,37 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Navigate to `/escrow` to access the Escrow Management interface.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
+
+```
+app/
+├── page.tsx              # Home page with wallet connection
+├── escrow/
+│   └── page.tsx          # Escrow management interface
+├── layout.tsx            # Root layout with providers
+└── globals.css           # Global styles
+
+components/
+├── ConnectButton.tsx     # Wallet connection component
+└── SeedPhraseModal.tsx   # Wallet import modal
+
+context/
+└── index.tsx             # App context providers
+
+config/
+└── index.tsx             # App configuration
+```
+
+## Technologies Used
+
+- **Next.js 15** - React framework
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Styling
+- **Wagmi** - Ethereum wallet integration
+- **Reown AppKit** - Multi-chain wallet support
+- **Solana Web3.js** - Solana blockchain integration
 
 ## Learn More
 

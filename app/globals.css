@@ -1,8 +1,24 @@
 @import "tailwindcss";
 
+/* Hide Next.js development overlays and error icons */
+nextjs-portal {
+  display: none;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #ffffff; /* white */
+  --foreground: #0a0a0a; /* near-black */
+  /* Reown AppKit theming */
+  --apkt-accent: #facc15; /* yellow-400 */
+  --apkt-color-mix: #000000; /* blend base (we keep 0%) */
+  --apkt-color-mix-strength: 0;
+  /* Web3Modal/WUI aliases (harmless if unused) */
+  --w3m-accent-color: #facc15;
+  --w3m-accent-fill-color: #000000;
+  --w3m-color-accent: #facc15;
+  --w3m-color-accent-foreground: #000000;
+  --wui-color-accent: #facc15;
+  --wui-color-on-accent: #000000;
 }
 
 @theme inline {
@@ -14,8 +30,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #000000; /* black */
+    --foreground: #ffffff; /* white */
   }
 }
 
@@ -23,4 +39,20 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Rotating text animation */
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-in-out;
 }
